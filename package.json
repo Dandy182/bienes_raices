@@ -23,16 +23,18 @@
   "main": "index.js",
   "scripts": {
     "dev": "gulp dev",
-    "img": "gulp imgWebp"
+    "img": "gulp imgConvert"
   },
   "devDependencies": {
     "gulp": "^5.0.1",
     "gulp-sass": "^6.0.1",
     "gulp-sharp-responsive": "^0.4.1",
     "gulp-sourcemaps": "^2.6.5",
-    "sass": "^1.105.0"
+    "sass": "^1.105.0",
+    "sharp": "^0.32.6"
   },
   "dependencies": {
-    "sharp": "^0.32.6"
+    "gulp-avif": "^1.1.1",
+    "gulp-webp": "^5.1.0"
   }
 }

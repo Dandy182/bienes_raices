@@ -9,7 +9,8 @@
         "experimentalDecorators": false,
         "strictNullChecks": true,
         "strictFunctionTypes": true,
-        "strict": true
+        "strict": true,
+        "esModuleInterop": true
     },
     "exclude": [
         "node_modules",

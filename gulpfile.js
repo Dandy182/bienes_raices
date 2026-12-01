@@ -1,10 +1,9 @@
-import {src, dest, watch} from 'gulp';
+import {src, dest, watch, parallel} from 'gulp';
 import * as dartSass from 'sass';
 import gulpSass from 'gulp-sass';
 import sourceMaps from 'gulp-sourcemaps';
-import {format} from 'sharp';
-import sharpResponsive from 'gulp-sharp-responsive';
-
+import webp from 'gulp-webp';
+import gulpavif from 'gulp-avif';
 
 const sass = gulpSass(dartSass);
 
@@ -26,14 +25,16 @@ export function compilarCss(done){
 }
 
 export function imgConvert(done){
-    src(`${routes.img}/*.{jpg,png,svg}`)
-        .pipe(sharpResponsive({
-            formats: [
-                { width: 1000, format: "webp" },
-                { width: 1000, format: "avif" }
-    ]
-  }))
-        .pipe(dest(`${routes.destination}/img`))
+    src('./src/img/*.{jpg, png, svg}')
+        .pipe(webp())
+        .pipe(dest('./build/img'))
+    done()
+}
+
+export function imgAvif(done){
+     src('./src/img/*.{jpg, png, svg}')
+        .pipe(gulpavif({quality:80}))
+        .pipe(dest('./build/img'))
         done()
 }
 
@@ -42,3 +43,4 @@ export function dev(){
     watch(`${routes.styles}`, compilarCss)
 }
 
+exports.default = parallel(imgConvert, imgAvif)
