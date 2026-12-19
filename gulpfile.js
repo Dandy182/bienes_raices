@@ -41,7 +41,7 @@ export function imgConvert(done){
 /* conversión de imagenes con sharp, no usar gulp, sino nodejs*/
 //*thumnails
 export async function crop(done) {
-    const inputFolder = './src/img/gallery/'
+    const inputFolder = './src/img/'
     const outputFolder = './src/img/gallery/thumb';
     const width = 250;
     const height = 180;

@@ -11,6 +11,8 @@
     <main class="contenedor contactanos">
         <h2>Contactanos</h2>
         <picture>
+            <source srcset="/build/img/destacada3.webp" type="image/webp">
+            <source srcset="/build/img/destacada3.avif" type="image/avif">
             <img loading="lazy" src="/src/img/destacada3.jpg" alt='destacada'>
         </picture>
         <form class="formulario__contacto">
