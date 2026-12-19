@@ -1,9 +1,15 @@
-import {src, dest, watch, parallel} from 'gulp';
+//*librerias de nodejs
+import path from 'path';
+import fs from 'fs';
+import {glob} from 'glob';
+import sharp from 'sharp';
+
+//*librerías de gulp
+import {src, dest, watch, series} from 'gulp';
 import * as dartSass from 'sass';
 import gulpSass from 'gulp-sass';
 import sourceMaps from 'gulp-sourcemaps';
 import webp from 'gulp-webp';
-import gulpavif from 'gulp-avif';
 
 const sass = gulpSass(dartSass);
 
@@ -31,16 +37,72 @@ export function imgConvert(done){
     done()
 }
 
-export function imgAvif(done){
-     src('./src/img/*.{jpg, png, svg}')
-        .pipe(gulpavif({quality:80}))
-        .pipe(dest('./build/img'))
+
+/* conversión de imagenes con sharp, no usar gulp, sino nodejs*/
+//*thumnails
+export async function crop(done) {
+    const inputFolder = './src/img/gallery/'
+    const outputFolder = './src/img/gallery/thumb';
+    const width = 250;
+    const height = 180;
+    if (!fs.existsSync(outputFolder)) {
+        fs.mkdirSync(outputFolder, { recursive: true })
+    }
+    const images = fs.readdirSync(inputFolder).filter(file => {
+        return /\.(jpg)$/i.test(path.extname(file));
+    });
+    try {
+        images.forEach(file => {
+            const inputFile = path.join(inputFolder, file)
+            const outputFile = path.join(outputFolder, file)
+            sharp(inputFile) 
+                .resize(width, height, {
+                    position: 'centre'
+                })
+                .toFile(outputFile)
+        });
+
         done()
+    } catch (error) {
+        console.log(error)
+    }
 }
+
+//webp
+export async function imagenes(done) {
+    const srcDir = './src/img';
+    const buildDir = './build/img';
+    const images =  await glob('./src/img/**/*{jpg,png}')
+
+    images.forEach(file => {
+        const relativePath = path.relative(srcDir, path.dirname(file));
+        const outputSubDir = path.join(buildDir, relativePath);
+        procesarImagenes(file, outputSubDir);
+    });
+    done();
+}
+
+function procesarImagenes(file, outputSubDir) {
+    if (!fs.existsSync(outputSubDir)) {
+        fs.mkdirSync(outputSubDir, { recursive: true })
+    }
+    const baseName = path.basename(file, path.extname(file))
+    const extName = path.extname(file)
+    const outputFile = path.join(outputSubDir, `${baseName}${extName}`)
+    const outputFileWebp = path.join(outputSubDir, `${baseName}.webp`)
+     const outputFileAvif = path.join(outputSubDir, `${baseName}.avif`)
+
+    const options = { quality: 80 }
+    sharp(file).jpeg(options).toFile(outputFile)
+    sharp(file).webp(options).toFile(outputFileWebp)
+    sharp(file).avif(options).toFile(outputFileAvif);
+}
+
+/* fin de conversión de imagenes */
 
 
 export function dev(){
     watch(`${routes.styles}`, compilarCss)
 }
 
-exports.default = parallel(imgConvert, imgAvif)
+export default series(crop, imagenes, dev)
