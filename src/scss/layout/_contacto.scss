@@ -3,6 +3,11 @@
 
 
 .contactanos{
+   .formulario{
+    max-width: 70%;
+    margin: 0 auto;
+   }
+
     fieldset{
         padding:1rem; 
         margin-bottom: 1rem;
@@ -14,7 +19,7 @@
         color:v.$grisOscuro;
      }
 
-    input{
+    .enviar{
         border: none;
     }
 
