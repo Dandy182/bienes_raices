@@ -72,7 +72,7 @@ export async function crop(done) {
 export async function imagenes(done) {
     const srcDir = './src/img';
     const buildDir = './build/img';
-    const images =  await glob('./src/img/**/*{jpg,png}')
+    const images =  await glob('n./src/img/**/*{jpg,png}')
 
     images.forEach(file => {
         const relativePath = path.relative(srcDir, path.dirname(file));
