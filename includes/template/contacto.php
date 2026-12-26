@@ -10,13 +10,13 @@
 <?php else: ?>
     <main class="contenedor contactanos">
         <h2>Contactanos</h2>
-        <picture>
+        <picture >
             <source srcset="/build/img/destacada3.webp" type="image/webp">
             <source srcset="/build/img/destacada3.avif" type="image/avif">
             <img loading="lazy" src="/src/img/destacada3.jpg" alt='destacada'>
         </picture>
         <h2>Llene el formulario de Contacto</h2>
-        <form class="formulario__contacto">
+        <form class="formulario">
             <fieldset>
                 <legend>Información Personal</legend>
                 <div class="campo">

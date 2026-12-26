@@ -26,7 +26,7 @@ export function compilarCss(done){
         .pipe(sourceMaps.init())
         .pipe(sass({style:'compressed'}).on('Error', sass.logError))
         .pipe(sourceMaps.write())
-        .pipe(dest(`${routes.destination}css`))
+        .pipe(dest(`${routes.destination}/css`))
         done()
 }
 
