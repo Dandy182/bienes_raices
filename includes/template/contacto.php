@@ -31,8 +31,8 @@
                     <label for="telefono">Teléfono:</label>
                     <input type="tel" name="telefono" id="telefono" placeholder="Su numero teléfonico">
                 </div>
-                <div>
-                      <label for="mensaje">Mensaje:</label>
+                <div class="campo">
+                    <label for="mensaje">Mensaje:</label>
                     <textarea name="Mensaje" id="mensaje"></textarea>
                 </div>
             </fieldset>
@@ -45,7 +45,7 @@
                     <option>Compra</option>
                     <option>Vende</option>
                 </select>
-                <div class="campo">
+                <div class="campo medio">
                     <label for="cant" >Precio o Presupuesto:</label>
                     <input type="number" id="cant" name="cant" min="0">
                 </div>
@@ -53,27 +53,27 @@
             <fieldset>
                 <legend>Contacto</legend>
                 <p>¿Como desea ser contactado?</p>
-                 <div class="campo">
+                 <div class="campo medio">
                     <label for="contact-telefono">Teléfono:</label>
                     <input type="radio" name="contact" value="telefono" id="contact">
                 </div>
-                 <div class="campo">
+                 <div class="campo medio">
                     <label for="contact-telefono">E-mail:</label>
                     <input type="radio" name="contact" value="email" id="contact">
                 </div>
 
                 <p>Si eligió teléfono, eliga la fecha y la hora en la que podamos ponernos en contacto con usted</p>
-                 <div class="campo">
+                 <div class="campo medio">
                     <label for="fecha">Fecha:</label>
                     <input type="date" name="fecha" id="agenda">
                 </div>
-                 <div class="campo">
+                 <div class="campo medio">
                     <label for="hora">Hora:</label>
                     <input type="time" name="contact" value="email" id="contact" min="08:00" max="18:00">
                 </div>
             </fieldset>
 
-            <input type="submit" value="Enviar" class="btn btn__verde">
+            <input type="submit" value="Enviar" class="btn btn__verde enviar">
         </form>
     </main>
 

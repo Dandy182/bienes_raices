@@ -1,3 +1,39 @@
 @use '../globals/variables' as v;
 @use '../globals//mixings' as m;
 
+
+.contactanos{
+    fieldset{
+        padding:1rem; 
+        margin-bottom: 1rem;
+        border:1rem soli;  
+     }
+
+     legend, p{
+        font-size: 1.4rem;
+        color:v.$grisOscuro;
+     }
+
+    input{
+        border: none;
+    }
+
+    }
+    
+    .campo{
+       padding:.5rem 0;
+       input, textarea{
+        width: 100%;
+       }
+
+       textarea{
+        height: 10rem;
+       }
+
+       &.medio{
+        input{
+            width: 10%;
+        }
+       }
+
+    }
