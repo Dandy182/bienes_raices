@@ -10,6 +10,7 @@ import * as dartSass from 'sass';
 import gulpSass from 'gulp-sass';
 import sourceMaps from 'gulp-sourcemaps';
 import webp from 'gulp-webp';
+import terser from 'gulp-terser';
 
 const sass = gulpSass(dartSass);
 
@@ -17,6 +18,7 @@ const sass = gulpSass(dartSass);
 const routes = {
     styles:'./src/scss/**/*.scss',
     destination:'./build',
+    js:'./src/js',
     img:'./src/img'
 }
 
@@ -68,7 +70,7 @@ export async function crop(done) {
     }
 }
 
-//webp
+//tratamiento de imagenes a avif y webp con node
 export async function imagenes(done) {
     const srcDir = './src/img';
     const buildDir = './build/img';
@@ -100,9 +102,18 @@ function procesarImagenes(file, outputSubDir) {
 
 /* fin de conversión de imagenes */
 
+export function jsConvert(done){
+    src(routes.js)
+        .pipe(sourceMaps.init())
+        .pipe(terser())
+        .pipe(sourceMaps.write('./'))
+        .pipe(dest(`${routes.destination}/js`))
+        done()
+}
 
 export function dev(){
-    watch(`${routes.styles}`, compilarCss)
+    watch(`${routes.styles}`, compilarCss),
+    watch(`${routes.js}`, jsConvert)
 }
 
 export default series(crop, imagenes, dev)

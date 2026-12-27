@@ -1,0 +1,12 @@
+@use '../globals/variables' as v;
+@use '../globals/mixings' as m;
+
+.mobile-menu{
+    display: none;
+    @include m.celular{
+        width: 27px;
+        display: block;
+        margin:1rem auto;
+        cursor:pointer;
+    }
+}

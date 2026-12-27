@@ -15,5 +15,6 @@
         </div>
         <p class="copy">Copyright Dandy182 - 2026 &copy;</p>
     </footer>
+    <script src="/build/js/app.js"></script>
     </body>  
 </html>
