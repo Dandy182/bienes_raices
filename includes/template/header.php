@@ -12,6 +12,10 @@
             <div class="contenedor content_header">
                 <div class="encabezado">
                     <a href="/index.php"><h1 class='marca'>Bienes <span>Raices</span></h1></a>
+
+                    <div class="mobile-menu">
+                        <img src="/src/img/barras.svg" alt="barras">
+                    </div>
                     
                     <nav class="navegacion principal">
                         <a href="/nosotros.php" class="<?php echo($inicio ==='/nosotros.php')? 'active': ''?>">Nosotros</a>
