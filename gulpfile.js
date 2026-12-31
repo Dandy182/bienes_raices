@@ -103,7 +103,7 @@ function procesarImagenes(file, outputSubDir) {
 /* fin de conversión de imagenes */
 
 export function jsConvert(done){
-    src(routes.js)
+    src(`${routes.js}/*.js`)
         .pipe(sourceMaps.init())
         .pipe(terser())
         .pipe(sourceMaps.write('./'))

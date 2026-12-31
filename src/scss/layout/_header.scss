@@ -42,15 +42,4 @@
     }
 }
 
-.navegacion{
-    @include m.tablet(space-between, center);
-    a{
-        color:v.$blanco;
-        text-transform: capitalize;
-        font-weight: v.$delgada;
-        &:hover{
-            color:v.$verde;
-        }
-    }
-}
 
